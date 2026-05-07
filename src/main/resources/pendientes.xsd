@@ -1,0 +1,69 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://santiagodev12.com/pendientes"
+           xmlns:tns="http://santiagodev12.com/pendientes"
+           elementFormDefault="qualified">
+
+    <xs:complexType name="pendienteSOAP">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="nombre" type="xs:string"/>
+            <xs:element name="descripcion" type="xs:string"/>
+            <xs:element name="fecha" type="xs:date"/>
+            <xs:element name="estado" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:element name="savePendienteRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="nombre" type="xs:string"/>
+                <xs:element name="descripcion" type="xs:string"/>
+                <xs:element name="fecha" type="xs:date"/>
+                <xs:element name="estado" type="xs:string"/>
+                <xs:element name="id" type="xs:long" minOccurs="0"/> </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="deletePendienteRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="serviceStatusResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="status" type="xs:string"/>
+                <xs:element name="message" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getPendienteRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getPendienteResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="pendiente" type="tns:pendienteSOAP"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getTodosLosPendientesRequest">
+        <xs:complexType/>
+    </xs:element>
+
+    <xs:element name="getTodosLosPendientesResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="pendientes" type="tns:pendienteSOAP" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
